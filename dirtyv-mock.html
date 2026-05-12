@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dirty V — Plant-Based Fast Food · Bergen & Oslo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0c09;
+    --cream: #f5f0e8;
+    --green: #3d6b35;
+    --green-light: #5a9b4e;
+    --orange: #e8541a;
+    --gold: #c9a227;
+    --white: #fafaf7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,12,9,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); opacity: 0.7; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--orange); color: var(--white);
+    padding: 0.6rem 1.6rem; border-radius: 2px;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #c94210; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; min-height: 680px;
+    display: grid; place-items: center; text-align: center;
+    position: relative; overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(61,107,53,0.22) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(232,84,26,0.12) 0%, transparent 60%);
+  }
+  /* Noise grain overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(90,155,78,0.5);
+    color: var(--green-light); font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--orange); display: block; }
+  .hero-sub {
+    margin-top: 1.8rem;
+    font-size: 1.05rem; line-height: 1.7; opacity: 0.65;
+    max-width: 440px; margin-inline: auto;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    margin-top: 2.8rem;
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 1rem 2.4rem; border-radius: 3px;
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #c94210; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 1rem 2.4rem; border-radius: 3px;
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400;
+    text-decoration: none; border: 1px solid rgba(245,240,232,0.3);
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--cream); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.35; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .hero-scroll span { display: block; width: 1px; height: 40px; background: var(--cream); opacity: 0.3;
+    animation: scrollPulse 1.8s ease-in-out infinite; }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--orange); overflow: hidden;
+    padding: 0.8rem 0; white-space: nowrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 3rem;
+    animation: ticker 18s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.15em; color: var(--white);
+  }
+  .ticker-inner span::before { content: '✦ '; }
+
+  /* ── MENU ── */
+  .section { padding: 7rem 3rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1; letter-spacing: 0.03em; color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .section-sub { opacity: 0.55; font-size: 0.95rem; line-height: 1.7; max-width: 480px; margin-bottom: 3.5rem; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+  }
+  .menu-card {
+    position: relative; overflow: hidden;
+    background: #141310;
+    aspect-ratio: 4/5;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .menu-card:hover { z-index: 2; }
+  .menu-card:hover .menu-card-img { transform: scale(1.07); }
+  .menu-card:hover .menu-card-overlay { opacity: 1; }
+  .menu-card-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: linear-gradient(135deg, #1a1a15 0%, #2a2a1f 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+  .menu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,12,9,0.92) 0%, rgba(13,12,9,0.3) 60%, transparent 100%);
+    opacity: 0.75;
+    transition: opacity 0.3s;
+  }
+  .menu-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.6rem;
+  }
+  .menu-card-cat {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 0.4rem;
+  }
+  .menu-card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 0.06em; color: var(--cream);
+    line-height: 1;
+  }
+  .menu-card-price {
+    margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.6;
+    font-weight: 400;
+  }
+  .menu-card-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--orange); color: var(--white);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 2px; font-weight: 500;
+  }
+
+  /* ── LOCATIONS ── */
+  .locations { background: #0a0908; }
+  .locations-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px; margin-top: 3rem;
+  }
+  .loc-card {
+    background: #141310; padding: 2.5rem;
+    border: 1px solid rgba(245,240,232,0.06);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .loc-card:hover { border-color: rgba(61,107,53,0.4); }
+  .loc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green-light) 100%);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .loc-card:hover::before { transform: scaleX(1); }
+  .loc-city {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; letter-spacing: 0.05em; color: var(--cream);
+    line-height: 1; margin-bottom: 0.3rem;
+  }
+  .loc-address { font-size: 0.85rem; opacity: 0.5; margin-bottom: 1.8rem; line-height: 1.6; }
+  .loc-hours-title {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 0.8rem;
+  }
+  .loc-hours { font-size: 0.85rem; opacity: 0.65; line-height: 2; }
+  .loc-actions { margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .loc-btn {
+    padding: 0.7rem 1.4rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px; text-decoration: none; font-weight: 500; transition: all 0.2s;
+  }
+  .loc-btn-primary { background: var(--green); color: var(--white); }
+  .loc-btn-primary:hover { background: var(--green-light); }
+  .loc-btn-secondary { background: transparent; color: var(--cream); border: 1px solid rgba(245,240,232,0.2); }
+  .loc-btn-secondary:hover { border-color: var(--cream); }
+
+  /* ── VALUES STRIP ── */
+  .values {
+    background: var(--green);
+    padding: 4rem 3rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+  }
+  .value-item { text-align: center; }
+  .value-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+  .value-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .value-text { font-size: 0.82rem; opacity: 0.75; color: var(--white); line-height: 1.6; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 720px; margin-top: 3rem; }
+  .faq-item {
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    padding: 1.6rem 0;
+  }
+  .faq-q {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem; letter-spacing: 0.06em; color: var(--cream);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .faq-q span { font-size: 1.2rem; opacity: 0.4; flex-shrink: 0; }
+  .faq-a { margin-top: 0.8rem; font-size: 0.9rem; opacity: 0.6; line-height: 1.7; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--orange);
+    padding: 6rem 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: 'DIRTY V';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(8rem, 20vw, 18rem);
+    color: rgba(255,255,255,0.07); white-space: nowrap; pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+  .cta-banner .section-title { color: var(--white); }
+  .cta-banner .section-sub { color: rgba(255,255,255,0.75); margin-inline: auto; }
+  .cta-banner .btn-primary { background: var(--black); color: var(--white); margin-top: 1rem; }
+  .cta-banner .btn-primary:hover { background: #1a1a14; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); border-top: 1px solid rgba(245,240,232,0.06);
+    padding: 3rem; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem;
+    letter-spacing: 0.08em; color: var(--cream); opacity: 0.4;
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--orange); opacity: 1; }
+  .footer-links { display: flex; gap: 1.8rem; list-style: none; }
+  .footer-links a { color: var(--cream); opacity: 0.35; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 0.75; }
+  .footer-legal { font-size: 0.7rem; opacity: 0.25; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.3; }
+    50% { transform: scaleY(0.4); opacity: 0.7; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section { padding: 5rem 1.5rem; }
+    .values { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DIRTY<span>V</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="nav-cta" href="#locations">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">100% Plant-Based · Bergen &amp; Oslo</div>
+    <h1 class="hero-title">
+      Dirty Food<br>
+      <span class="accent">Clean Conscience</span>
+    </h1>
+    <p class="hero-sub">Juicy burgers, golden fries, and all the naughty grub — entirely plant-based, always.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#locations">Order Pickup or Delivery</a>
+      <a class="btn-outline" href="#menu">See the Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll<span></span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Dirty Food</span><span>Clean Conscience</span><span>Golden Fries</span><span>Juicy Burgers</span><span>100% Plant-Based</span><span>Bergen</span><span>Oslo</span><span>Dirty Food</span><span>Clean Conscience</span><span>Golden Fries</span><span>Juicy Burgers</span><span>100% Plant-Based</span><span>Bergen</span><span>Oslo</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <p class="section-label">What We Serve</p>
+  <h2 class="section-title">The Menu</h2>
+  <p class="section-sub">Everything you love about fast food — none of the animal products. Made for everyone, not just vegans.</p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">🍔</div>
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-tag">Fan Fave</div>
+      <div class="menu-card-info">
+        <div class="menu-card-cat">Burgers</div>
+        <div class="menu-card-name">The Classic DV</div>
+        <div class="menu-card-price">Beyond patty · vegan cheese · pickles · DV sauce</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">🔥</div>
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-info">
+        <div class="menu-card-cat">Burgers</div>
+        <div class="menu-card-name">Astroworld</div>
+        <div class="menu-card-price">Double patty · soy bacon · cheddar · chili</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">🍗</div>
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-info">
+        <div class="menu-card-cat">Burgers</div>
+        <div class="menu-card-name">Chickn Deluxe</div>
+        <div class="menu-card-price">Crispy soy chickn · slaw · buffalo sauce</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">🍟</div>
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-tag">Must Try</div>
+      <div class="menu-card-info">
+        <div class="menu-card-cat">Fries</div>
+        <div class="menu-card-name">Dirty Fries</div>
+        <div class="menu-card-price">Loaded with cheese · jalapeños · sour cream</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<div class="values">
+  <div class="value-item">
+    <span class="value-icon">🌱</span>
+    <div class="value-title">Always Plant-Based</div>
+    <p class="value-text">Every single item on the menu, every single day.</p>
+  </div>
+  <div class="value-item">
+    <span class="value-icon">👐</span>
+    <div class="value-title">Everyone Welcome</div>
+    <p class="value-text">You don't have to be vegan to love Dirty V.</p>
+  </div>
+  <div class="value-item">
+    <span class="value-icon">🐶</span>
+    <div class="value-title">Dogs Welcome</div>
+    <p class="value-text">Bring your furry friends — they're always welcome.</p>
+  </div>
+  <div class="value-item">
+    <span class="value-icon">🤘</span>
+    <div class="value-title">Proudly Independent</div>
+    <p class="value-text">A small team keeping it real in Bergen &amp; Oslo.</p>
+  </div>
+</div>
+
+<!-- LOCATIONS -->
+<section class="section locations" id="locations">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title">Locations</h2>
+  <p class="section-sub">Three spots across Norway. Pick up in person or order delivery to your door.</p>
+
+  <div class="locations-grid">
+    <div class="loc-card">
+      <div class="loc-city">Oslo</div>
+      <div class="loc-address">Torggata 23, 0183 Oslo</div>
+      <div class="loc-hours-title">Opening Hours</div>
+      <div class="loc-hours">
+        Mon – Sat &nbsp; 12:00 – 22:00<br>
+        Sunday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12:00 – 21:00
+      </div>
+      <div class="loc-actions">
+        <a class="loc-btn loc-btn-primary" href="https://order.ninito.no/no/group/dirty-vegan/oslo" target="_blank">Order Pickup</a>
+        <a class="loc-btn loc-btn-secondary" href="https://wolt.com/en/nor/oslo/restaurant/dirty-v-torgata?delivery=true" target="_blank">Wolt Delivery</a>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-city">Oslo<br><small style="font-size:1.5rem;opacity:0.5">Barcode</small></div>
+      <div class="loc-address">Dronning Eufemias gate 14, 0191 Oslo</div>
+      <div class="loc-hours-title">Opening Hours</div>
+      <div class="loc-hours">
+        Mon – Sat &nbsp; 11:00 – 22:00<br>
+        Sunday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12:00 – 21:00
+      </div>
+      <div class="loc-actions">
+        <a class="loc-btn loc-btn-primary" href="#" target="_blank">Order Pickup</a>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-city">Bergen</div>
+      <div class="loc-address">Nøstegaten 81, 5011 Bergen</div>
+      <div class="loc-hours-title">Opening Hours</div>
+      <div class="loc-hours">
+        Mon – Sat &nbsp; 15:00 – 22:00<br>
+        Sunday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 15:00 – 21:00
+      </div>
+      <div class="loc-actions">
+        <a class="loc-btn loc-btn-primary" href="https://order.ninito.no/no/group/dirty-vegan/bergen" target="_blank">Order Pickup</a>
+        <a class="loc-btn loc-btn-secondary" href="https://wolt.com/nb/nor/bergen/restaurant/dirty-vegan?delivery=true" target="_blank">Wolt Delivery</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <p class="section-label">Got Questions?</p>
+  <h2 class="section-title">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Is Dirty V the same as Dirty Vegan? <span>+</span></div>
+      <div class="faq-a">Yes — same food, shorter name. We dropped one "dirty word" but the menu is still 100% plant-based.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What products do you use? <span>+</span></div>
+      <div class="faq-a">Our beef-style burgers use Beyond Meat pea-based patties. Our chicken and bacon alternatives are soy-based.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">I'm not vegan — is that okay? <span>+</span></div>
+      <div class="faq-a">Absolutely. Most of our guests aren't vegan. Everyone is welcome and we promise you won't leave disappointed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I bring my dog? <span>+</span></div>
+      <div class="faq-a">Of course! All dogs are welcome — just be mindful of other guests.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Will you open in my city? <span>+</span></div>
+      <div class="faq-a">We're a small team and proud of it. Right now we're focused on Oslo and Bergen, but never say never.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <p class="section-label" style="color:rgba(255,255,255,0.7)">Ready?</p>
+  <h2 class="section-title">Get Dirty</h2>
+  <p class="section-sub">Order pickup or delivery from your nearest Dirty V — and taste what plant-based fast food is supposed to feel like.</p>
+  <a class="btn-primary" href="#locations">Find Your Venue</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">DIRTY<span>V</span></a>
+  <ul class="footer-links">
+    <li><a href="mailto:hello@dirtyvegan.no">Contact</a></li>
+    <li><a href="http://instagram.com/dirtyv.no" target="_blank">Instagram</a></li>
+    <li><a href="http://facebook.com/dirtyv.no" target="_blank">Facebook</a></li>
+  </ul>
+  <span class="footer-legal">© 2026 Dirty V · Oslo &amp; Bergen</span>
+</footer>
+
+<script>
+  // Simple FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = answer.style.display === 'block';
+      document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+      document.querySelectorAll('.faq-q span').forEach(s => s.textContent = '+');
+      if (!isOpen) {
+        answer.style.display = 'block';
+        q.querySelector('span').textContent = '−';
+      }
+    });
+  });
+  // Hide answers by default
+  document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+</script>
+</body>
+</html>
